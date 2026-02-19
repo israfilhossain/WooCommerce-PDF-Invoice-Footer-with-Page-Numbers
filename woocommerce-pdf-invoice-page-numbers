@@ -1,0 +1,31 @@
+Usage Instructions:
+
+Ensure you have the WooCommerce PDF Invoices & Packing Slips plugin installed
+This code works with the WooCommerce PDF Invoices & Packing Slips plugin.
+
+Add the code to your site
+
+Go to your theme folder (preferably a child theme)
+
+Open the functions.php file
+
+Paste the following code at the end of the file:
+
+<?php
+/**
+ * WooCommerce PDF Invoice Custom Footer
+ */
+
+add_action( 'wpo_wcpdf_before_document', function ( $document_type, $order ) {
+	if( $document_type == 'invoice' ) {
+		echo '<div style="
+			position: fixed; 
+			right: 0; 
+			bottom: 0;
+      padding-bottom: 15px;
+			text-align: right; 
+		">
+			Page {{PAGE_NUM}} of {{PAGE_COUNT}}
+		</div>';
+	}
+}, 10, 2 );
